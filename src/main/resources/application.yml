@@ -1,0 +1,38 @@
+server:
+  port: 8090
+spring:
+  application:
+    name: chatnest
+  datasource:
+    url: "jdbc:mysql://${DB_HOST}:${DB_PORT}/chat_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    ttl-seconds: 86400
+  admin:
+    email: ${ADMIN_EMAIL}
+    password: ${ADMIN_PASSWORD}
+  seed-demo-data: ${SEED_DEMO_DATA}
+  integration:
+    api-key: ${INTEGRATION_API_KEY}
+  chat:
+    max-length: 2000
+    rate-limit: 20
+    rate-window-ms: 10000
+  notifications:
+    email-delay-minutes: 2
+    email-throttle-minutes: 15
+    email-check-ms: 30000
+  mail:
+    from: ${MAIL_FROM}

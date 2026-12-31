@@ -1,0 +1,7 @@
+{
+  "name": "chatnest-frontend-tests",
+  "private": true,
+  "description": "The frontend itself has no build step. These are optional browser-simulation tests (jsdom).",
+  "scripts": { "test": "node tests/api.test.js && node tests/stomp.test.js && node tests/chat.test.js" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}
